@@ -37,13 +37,17 @@
   pointer-events: none;
 }
 
-/* Invisible hover bridge spanning the 1-line gap from the button down to the menu. */
+/*
+ * Invisible hover target spanning the 1-line gap from the button down across
+ * the full dropdown footprint so moving into the menu before the panel finishes
+ * unclipping never fires pointerleave. Sits behind `.menuPanel` (`z-index: 1`).
+ */
 .hoverBridge {
   position: absolute;
+  z-index: 0;
   top: calc(-1 * var(--line) - var(--rule-width));
-  right: 0;
-  inline-size: calc(var(--line) + var(--bar-length) + var(--line));
-  block-size: calc(var(--line) + var(--rule-width) + 6px);
+  inset-inline: 0;
+  bottom: 0;
   pointer-events: none;
 }
 

@@ -151,6 +151,7 @@ function useScrollLinkedHeader(
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const dismissedByClickRef = useRef(false);
   const openedByHoverAtRef = useRef(0);
@@ -247,7 +248,13 @@ export default function SiteHeader() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const returnFocus = headerRef.current?.contains(
+          document.activeElement,
+        );
         closeImmediately();
+        if (returnFocus) {
+          triggerRef.current?.focus();
+        }
       }
     };
 
@@ -292,6 +299,7 @@ export default function SiteHeader() {
             ))}
 
             <button
+              ref={triggerRef}
               type="button"
               aria-label={
                 open ? "Close navigation menu" : "Open navigation menu"

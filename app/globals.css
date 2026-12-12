@@ -53,6 +53,20 @@
   --header-height: calc(var(--grid-gutter) + var(--grid-row));
   /* The footer's line of text, its rule and the empty row above them aside. */
   --footer-text-height: calc(2 * var(--line));
+  /*
+   * Hairline weight for all framing rules. On standard 1x screens a 0.5px
+   * border can vanish or snap back to 1px, so we thin it optically with alpha
+   * and switch to a true 0.5px physical-pixel hairline on HiDPI displays.
+   */
+  --rule-width: 1px;
+  --rule-color: color-mix(in srgb, var(--color-blue) 45%, white);
+}
+
+@media (min-resolution: 1.5dppx) {
+  :root {
+    --rule-width: 0.5px;
+    --rule-color: var(--color-blue);
+  }
 }
 
 @theme {
@@ -211,6 +225,30 @@
 
 @utility col-wide {
   grid-column: wide;
+}
+
+@utility border-rule {
+  border-style: solid;
+  border-width: var(--rule-width);
+  border-color: var(--rule-color);
+}
+
+@utility border-t-rule {
+  border-top-style: solid;
+  border-top-width: var(--rule-width);
+  border-top-color: var(--rule-color);
+}
+
+@utility border-b-rule {
+  border-bottom-style: solid;
+  border-bottom-width: var(--rule-width);
+  border-bottom-color: var(--rule-color);
+}
+
+@utility border-x-rule {
+  border-inline-style: solid;
+  border-inline-width: var(--rule-width);
+  border-inline-color: var(--rule-color);
 }
 
 /* A box that is a whole number of grid lines tall, e.g. `lines-7`. */

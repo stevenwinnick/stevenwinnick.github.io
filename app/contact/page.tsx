@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const CONTROL_CLASSES =
-  "w-full border border-blue bg-white px-half-line text-sm text-blue placeholder:text-blue/50";
+  "w-full border-rule bg-white px-half-line text-sm text-blue placeholder:text-blue/50";
 
 /**
  * One field of the form: its label on the line above the control, and its hint,
@@ -119,7 +119,7 @@ export default function ContactPage() {
 
         <button
           type="submit"
-          className="lines-2 self-start border border-blue px-line font-header text-h3 font-semibold uppercase tracking-header fill-on-hover"
+          className="lines-2 self-start border-rule px-line font-header text-h3 font-semibold uppercase tracking-header fill-on-hover"
         >
           Send
         </button>

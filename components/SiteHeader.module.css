@@ -1,0 +1,251 @@
+.header {
+  will-change: transform;
+}
+
+.headerSnap {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fixed-size hit target so adjacent social icons never shift. */
+.menuButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: var(--line);
+  margin-inline-start: var(--spacing-half-line);
+  cursor: pointer;
+}
+
+/*
+ * Stage aligned to the dropdown module directly beneath the header's bottom
+ * rule (`y = 0`). The hamburger bars live inside this same coordinate space
+ * (`--btn-top` = 2 lines above `y = 0`) so two of the three bars can unfold
+ * directly into the dropdown's left and bottom hairline borders.
+ */
+.menuStage {
+  --btn-top: calc(-2 * var(--line) - var(--rule-width));
+  --bar-length: 26px;
+  --bar-weight: 1.5px;
+  --close-length: 18px;
+  position: relative;
+  inline-size: var(--grid-col);
+  max-inline-size: calc(100% + var(--line));
+  block-size: var(--grid-row);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/*
+ * Invisible hover target spanning the 1-line gap from the button down across
+ * the full dropdown footprint so moving into the menu before the panel finishes
+ * unclipping never fires pointerleave. Sits behind `.menuPanel` (`z-index: 1`).
+ */
+.hoverBridge {
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--line) - var(--rule-width));
+  inset-inline: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.menuStage[data-open="true"] .hoverBridge {
+  pointer-events: auto;
+}
+
+.barTop,
+.barBottom,
+.barMidA,
+.barMidB {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  block-size: var(--bar-weight);
+  background-color: var(--color-blue);
+  pointer-events: none;
+}
+
+/*
+ * Bar 1 (top hamburger bar) -> left vertical border of the dropdown module.
+ * Beat 1 (0–280ms): glides left & down to the top-left corner at 1.5px weight.
+ * Beat 2 (240–440ms): pivots 90deg clockwise like a drafting arm.
+ * Beat 3 (380–700ms): extends down the full module height and tapers to the
+ * 0.5px framing hairline.
+ */
+.barTop {
+  top: calc(var(--btn-top) + 5px);
+  left: calc(100% - var(--line) - var(--bar-length));
+  inline-size: var(--bar-length);
+  transform-origin: 0 0;
+  transform: translateX(0) rotate(0deg);
+  transition:
+    inline-size 0.2s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    block-size 0.2s ease-out 0s,
+    background-color 0.2s ease-out 0s,
+    transform 0.16s cubic-bezier(0.65, 0, 0.35, 1) 0.16s,
+    left 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0.26s,
+    top 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0.26s;
+}
+
+.menuStage[data-open="true"] .barTop {
+  top: 0;
+  left: 0;
+  inline-size: var(--grid-row);
+  block-size: var(--rule-width);
+  background-color: var(--rule-color);
+  transform: translateX(var(--rule-width)) rotate(90deg);
+  transition:
+    left 0.28s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    top 0.28s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.24s,
+    inline-size 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.38s,
+    block-size 0.3s ease-out 0.38s,
+    background-color 0.3s ease-out 0.38s;
+}
+
+/*
+ * Bar 3 (bottom hamburger bar) -> bottom horizontal border of the dropdown.
+ * Beat 1 (0–320ms): shifts to the right rail and drops down to the floor at
+ * 1.5px weight so its travel is unmistakably visible.
+ * Beat 2 (340–680ms): sweeps left across 100% width to meet Bar 1 at the
+ * bottom-left corner while tapering to the 0.5px framing hairline.
+ */
+.barBottom {
+  top: calc(var(--btn-top) + 17px);
+  right: var(--line);
+  inline-size: var(--bar-length);
+  transition:
+    inline-size 0.2s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    block-size 0.2s ease-out 0s,
+    background-color 0.2s ease-out 0s,
+    top 0.26s cubic-bezier(0.45, 0, 0.25, 1) 0.18s,
+    right 0.22s cubic-bezier(0.45, 0, 0.25, 1) 0.22s;
+}
+
+.menuStage[data-open="true"] .barBottom {
+  top: calc(var(--grid-row) - var(--rule-width));
+  right: 0;
+  inline-size: 100%;
+  block-size: var(--rule-width);
+  background-color: var(--rule-color);
+  transition:
+    right 0.18s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    top 0.32s cubic-bezier(0.45, 0, 0.25, 1) 0.04s,
+    inline-size 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    block-size 0.3s ease-out 0.34s,
+    background-color 0.3s ease-out 0.34s;
+}
+
+/*
+ * Bar 2 (middle hamburger bar) -> two-step mechanical transition matching the
+ * outer bars with zero bounce:
+ *   Step 1 (0–240ms): contracts from 26px to 18px while the outer bars travel.
+ *   Step 2 (240–520ms): splits and scissors open to ±45deg in sync with Bar 1's
+ *   90deg pivot.
+ */
+.barMidA,
+.barMidB {
+  top: calc(var(--btn-top) + 11px);
+  right: var(--line);
+  inline-size: var(--bar-length);
+  transform-origin: center;
+  transform: rotate(0deg);
+  transition:
+    transform 0.2s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    inline-size 0.22s cubic-bezier(0.45, 0, 0.25, 1) 0.22s,
+    right 0.22s cubic-bezier(0.45, 0, 0.25, 1) 0.22s;
+}
+
+.menuStage[data-open="true"] .barMidA {
+  right: calc(var(--line) + (var(--bar-length) - var(--close-length)) / 2);
+  inline-size: var(--close-length);
+  transform: rotate(45deg);
+  transition:
+    inline-size 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    right 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+}
+
+.menuStage[data-open="true"] .barMidB {
+  right: calc(var(--line) + (var(--bar-length) - var(--close-length)) / 2);
+  inline-size: var(--close-length);
+  transform: rotate(-45deg);
+  transition:
+    inline-size 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    right 0.24s cubic-bezier(0.45, 0, 0.25, 1) 0s,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
+}
+
+/*
+ * The dropdown surface itself carries no CSS borders: barTop and barBottom
+ * are its left and bottom edges, the header's bottom rule is its top edge,
+ * and SiteChrome's frame rail is its right edge.
+ */
+.menuPanel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  inline-size: 100%;
+  block-size: var(--grid-row);
+  padding-inline: var(--spacing-line);
+  padding-block: var(--spacing-half-line);
+  background-color: var(--color-white);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.18s cubic-bezier(0.65, 0, 0.35, 1) 0s;
+}
+
+.menuStage[data-open="true"] .menuPanel {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+  transition: clip-path 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
+}
+
+.menuItem {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.12s ease-out 0s,
+    transform 0.12s ease-out 0s;
+}
+
+.menuStage[data-open="true"] .menuItem {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.24s ease-out calc(0.42s + var(--item-index, 0) * 0.045s),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.42s + var(--item-index, 0) * 0.045s);
+}
+
+@media (forced-colors: active) {
+  .barTop,
+  .barBottom,
+  .barMidA,
+  .barMidB {
+    background-color: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerSnap,
+  .barTop,
+  .barBottom,
+  .barMidA,
+  .barMidB,
+  .menuPanel,
+  .menuItem,
+  .menuStage[data-open="true"] .barTop,
+  .menuStage[data-open="true"] .barBottom,
+  .menuStage[data-open="true"] .barMidA,
+  .menuStage[data-open="true"] .barMidB,
+  .menuStage[data-open="true"] .menuPanel,
+  .menuStage[data-open="true"] .menuItem {
+    transition: none;
+  }
+}

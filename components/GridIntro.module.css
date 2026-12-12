@@ -7,7 +7,7 @@
  */
 .line {
   position: absolute;
-  background-color: var(--color-blue);
+  background-color: var(--rule-color);
   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   animation-fill-mode: forwards;
 }
@@ -15,7 +15,7 @@
 .rowLine {
   composes: line;
   inset-inline: 0;
-  block-size: 1px;
+  block-size: var(--rule-width);
   transform-origin: left center;
   animation-name: retreat-inline;
 }
@@ -23,7 +23,7 @@
 .columnLine {
   composes: line;
   inset-block: 0;
-  inline-size: 1px;
+  inline-size: var(--rule-width);
   transform-origin: center top;
   animation-name: retreat-block;
 }

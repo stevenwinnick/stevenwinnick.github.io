@@ -43,7 +43,7 @@ export default function HomePage() {
       </section>
 
       <section className="page-grid">
-        <div className="col-wide -mx-line grid grid-cols-subgrid border-t border-blue px-line py-(--grid-row)">
+        <div className="col-wide -mx-line grid grid-cols-subgrid border-t-rule px-line py-(--grid-row)">
           <div className="@container col-main">
             <div className="grid auto-rows-[round(nearest,calc(0.375*(100cqw_-_var(--grid-gutter))),var(--line))] grid-cols-2 gap-line">
               <ModuleImage

@@ -1,0 +1,217 @@
+.header {
+  will-change: transform;
+}
+
+.headerSnap {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fixed-size hit target so adjacent social icons never shift. */
+.menuButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: var(--line);
+  margin-inline-start: var(--spacing-half-line);
+  cursor: pointer;
+}
+
+/*
+ * Stage aligned to the dropdown module directly beneath the header's bottom
+ * rule (`y = 0`). The hamburger bars live inside this same coordinate space
+ * (`--btn-top` = 2 lines above `y = 0`) so two of the three bars can unfold
+ * directly into the dropdown's left and bottom hairline borders.
+ */
+.menuStage {
+  --btn-top: calc(-2 * var(--line) - var(--rule-width));
+  --bar-length: 26px;
+  --close-length: 18px;
+  position: relative;
+  inline-size: var(--grid-col);
+  max-inline-size: calc(100% + var(--line));
+  block-size: var(--grid-row);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Invisible hover bridge spanning the 1-line gap from the button down to the menu. */
+.hoverBridge {
+  position: absolute;
+  top: calc(-1 * var(--line) - var(--rule-width));
+  right: 0;
+  inline-size: calc(var(--line) + var(--bar-length) + var(--line));
+  block-size: calc(var(--line) + var(--rule-width) + 6px);
+  pointer-events: none;
+}
+
+.menuStage[data-open="true"] .hoverBridge {
+  pointer-events: auto;
+}
+
+.barTop,
+.barBottom,
+.barMidA,
+.barMidB {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  block-size: var(--rule-width);
+  background-color: var(--rule-color);
+  pointer-events: none;
+}
+
+/*
+ * Bar 1 (top hamburger bar) -> left vertical border of the dropdown module.
+ * Glides across to the top-left corner, pivots 90deg clockwise, and shoots
+ * down the full module height.
+ */
+.barTop {
+  top: calc(var(--btn-top) + 6px);
+  left: calc(100% - var(--line) - var(--bar-length));
+  inline-size: var(--bar-length);
+  transform-origin: 0 0;
+  transform: translateX(0) rotate(0deg);
+  transition:
+    inline-size 0.18s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    transform 0.18s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+    left 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.14s,
+    top 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.14s;
+}
+
+.menuStage[data-open="true"] .barTop {
+  top: 0;
+  left: 0;
+  inline-size: var(--grid-row);
+  transform: translateX(var(--rule-width)) rotate(90deg);
+  transition:
+    left 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    top 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    transform 0.2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+    inline-size 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+/*
+ * Bar 3 (bottom hamburger bar) -> bottom horizontal border of the dropdown.
+ * Drops down the right frame rail to the module floor, then sweeps left to
+ * meet Bar 1 at the bottom-left corner.
+ */
+.barBottom {
+  top: calc(var(--btn-top) + 18px);
+  right: var(--line);
+  inline-size: var(--bar-length);
+  transition:
+    inline-size 0.18s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    top 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.12s,
+    right 0.2s cubic-bezier(0.65, 0, 0.35, 1) 0.14s;
+}
+
+.menuStage[data-open="true"] .barBottom {
+  top: calc(var(--grid-row) - var(--rule-width));
+  right: 0;
+  inline-size: 100%;
+  transition:
+    right 0.18s cubic-bezier(0.65, 0, 0.35, 1) 0s,
+    top 0.26s cubic-bezier(0.65, 0, 0.35, 1) 0.04s,
+    inline-size 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+/*
+ * Bar 2 (middle hamburger bar) -> split into two hairline strokes that
+ * counter-rotate symmetrically (+135deg / -135deg) into an architectural ×.
+ */
+.barMidA,
+.barMidB {
+  top: calc(var(--btn-top) + 12px);
+  right: var(--line);
+  inline-size: var(--bar-length);
+  transform-origin: center;
+  transform: rotate(0deg);
+  transition:
+    transform 0.26s cubic-bezier(0.65, 0, 0.35, 1) 0.08s,
+    inline-size 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+    right 0.22s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+
+.menuStage[data-open="true"] .barMidA {
+  right: calc(var(--line) + (var(--bar-length) - var(--close-length)) / 2);
+  inline-size: var(--close-length);
+  transform: rotate(135deg);
+  transition:
+    inline-size 0.24s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s,
+    right 0.24s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s,
+    transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s;
+}
+
+.menuStage[data-open="true"] .barMidB {
+  right: calc(var(--line) + (var(--bar-length) - var(--close-length)) / 2);
+  inline-size: var(--close-length);
+  transform: rotate(-135deg);
+  transition:
+    inline-size 0.24s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s,
+    right 0.24s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s,
+    transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1) 0.06s;
+}
+
+/*
+ * The dropdown surface itself carries no CSS borders: barTop and barBottom
+ * are its left and bottom edges, the header's bottom rule is its top edge,
+ * and SiteChrome's frame rail is its right edge.
+ */
+.menuPanel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  inline-size: 100%;
+  block-size: var(--grid-row);
+  padding-inline: var(--spacing-line);
+  padding-block: var(--spacing-half-line);
+  background-color: var(--color-white);
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.16s cubic-bezier(0.65, 0, 0.35, 1) 0s;
+}
+
+.menuStage[data-open="true"] .menuPanel {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+  transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.menuItem {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.1s ease-out 0s,
+    transform 0.1s ease-out 0s;
+}
+
+.menuStage[data-open="true"] .menuItem {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.22s ease-out calc(0.2s + var(--item-index, 0) * 0.035s),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(0.2s + var(--item-index, 0) * 0.035s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerSnap,
+  .barTop,
+  .barBottom,
+  .barMidA,
+  .barMidB,
+  .menuPanel,
+  .menuItem,
+  .menuStage[data-open="true"] .barTop,
+  .menuStage[data-open="true"] .barBottom,
+  .menuStage[data-open="true"] .barMidA,
+  .menuStage[data-open="true"] .barMidB,
+  .menuStage[data-open="true"] .menuPanel,
+  .menuStage[data-open="true"] .menuItem {
+    transition: none;
+  }
+}

@@ -40,7 +40,7 @@ export default function ProjectSection({ project }: { project: Project }) {
 
   return (
     <section id={project.id} className="page-grid scroll-mt-(--header-height)">
-      <div className="col-wide -mx-line grid grid-cols-subgrid gap-y-line border-t border-blue px-line pt-line pb-(--grid-row)">
+      <div className="col-wide -mx-line grid grid-cols-subgrid gap-y-line border-t-rule px-line pt-line pb-(--grid-row)">
         {/* A step below its level's size, so the page title stays the largest. */}
         <h2 className="col-main row-start-1 rows-1 text-h3">{project.title}</h2>
 

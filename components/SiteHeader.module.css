@@ -198,6 +198,16 @@
       calc(0.2s + var(--item-index, 0) * 0.035s);
 }
 
+@media (forced-colors: active) {
+  .barTop,
+  .barBottom,
+  .barMidA,
+  .barMidB {
+    background-color: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .headerSnap,
   .barTop,
